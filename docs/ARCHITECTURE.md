@@ -54,8 +54,12 @@ Lumina adopts a **Darkroom Studio** aesthetic modeled after professional photo-c
 
 ### 2.2 Key Views & User Flows
 
+> *All screenshots below were captured from the live Lumina UI running against a 100% synthetic demo dataset (AI-generated travel/portrait photographs and fictional names).*
+
 #### Library Grid & Darkroom Sidebar
 The primary workspace pairs a collapsible **Darkroom Sidebar** (Smart Views, Local Vision AI MPS status bar, multi-select **Top People** avatars, Showcase Galleries, Sources, Years, and Albums) with a **Filter Bar** (semantic/literal search, star filters, sort selector, quality floor slider, thumbnail density slider, and Slideshow launch) above a virtualized infinite-scroll photo grid. Clicking multiple faces in **Top People** toggles an exact multi-person filter (`Only them` vs `+ Others`).
+
+![Lumina Library Grid & Darkroom Sidebar](demo-screenshots/01-library-grid.png)
 
 #### Loupe View, Inspector & Mini Location Map
 Clicking any photo opens the full-screen **Loupe View** with top triage controls, quick rotation buttons (`R` / `Shift+R`), face overlay toggle, filmstrip scrubber, and a toggleable right-hand **Inspector**:
@@ -64,20 +68,32 @@ Clicking any photo opens the full-screen **Loupe View** with top triage controls
 - **Location Mini-Map & Nearby Photos:** Interactive Leaflet preview with Map/Satellite toggle, cached reverse-geocoded place name linked to Google Maps, and a **Nearby Photos** strip showing distance badges (`same spot`, `50 m`, `100 m`) with one-click **Browse Nearby**.
 - **Visually Similar (CLIP):** Instant nearest-neighbor strip computed from OpenCLIP vectors.
 
+![Lumina Loupe View with Inspector and Mini Location Map](demo-screenshots/02-loupe-inspector.png)
+
 #### Inline Face Tagging (Inspector Open or Closed)
 Clicking any face bounding box or **`+ Name`** badge directly on a photo opens a floating inline edit popover anchored above or below the face box (with edge clamping so it never clips offscreen). The input auto-focuses with autocomplete across all named people in the library, supports `Enter` to save, **Not a face** to dismiss false positives, and `Esc` or backdrop click to dismiss only the popover while staying in Loupe View.
+
+![Floating Inline Face-Tagging Popover in Loupe View](demo-screenshots/03-loupe-inline-face-tag.png)
 
 #### People & Face Recognition
 The **People & Faces** directory displays every detected person cluster with sharp, padded circular face crops (`256×256` WebP), photo counts, inline renaming, cluster merging, hiding, and on-demand **Re-Cluster** / **Scan New Photos** actions.
 
+![People & Face Recognition Directory](demo-screenshots/04-people-faces.png)
+
 #### Interactive World Map
 The **World Map** plots all geotagged items using client-side **Supercluster** photo-thumbnail pins over free **Esri** basemaps (`Dark Studio`, `Terrain`, `Satellite`). Panning or zooming dynamically updates the collapsible **In Map View** photo drawer, which supports Year, Picked, Top AI, and Sort filters.
+
+![Interactive World Photo Map](demo-screenshots/05-world-map.png)
 
 #### Near-Duplicates & Cohesive Camera Bursts
 The **Duplicates & Bursts** workspace surfaces exact duplicates, cross-source copies (Flickr + Google Takeout), and rapid camera bursts as reviewable stacks. Each stack highlights the AI-recommended **Best** shot (ranked by flag, curator score, sharpness, and pixel resolution) and supports one-click **Keep This One**, **Keep Recommended & Reject Rest**, **Synced Compare**, or **Auto-Keep Best in All**.
 
+![Near-Duplicates & Cohesive Camera Bursts](demo-screenshots/06-duplicates-bursts.png)
+
 #### Showcase Studio & Static Portfolio Export
 **Showcase Studio** turns curated Picks or AI highlights into shareable portfolios. Users can create multiple collections, auto-fill Top 24 AI picks, reorder frames, set custom captions and cover images, switch between **Editorial Dark**, **Gallery White**, and **Filmstrip** themes, play a full-screen Slideshow, preview live, or **Export Static Site** (self-contained HTML/CSS/JS + WebP images with stripped EXIF/GPS + downloadable `.zip`).
+
+![Showcase Studio & Collection Publisher](demo-screenshots/07-showcase-studio.png)
 
 ---
 

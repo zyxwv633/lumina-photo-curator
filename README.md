@@ -4,6 +4,8 @@
 
 All indexing, AI embeddings, face clustering, and edits stay **100% local on your machine**, and your original photo files are never modified or moved.
 
+![Lumina Library Grid (Simulated Demo Data)](docs/demo-screenshots/01-library-grid.png)
+
 ## Key Features
 
 - **Multi-Source Non-Destructive Import:** Index Google Photos Takeout exports (including `.supplemental-metadata.json` / `.json` sidecars), Google Photos Picker API (optional OAuth), Flickr `catalog.json` archives, or any local folder.
