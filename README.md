@@ -21,7 +21,29 @@ All indexing, AI embeddings, face clustering, and edits stay **100% local on you
 - **Optional:** `ffmpeg` (for extracting video thumbnails)
 - **Hardware:** Works on CPU, CUDA GPUs, or Apple Silicon Macs (MPS acceleration)
 
-## Setup & Installation
+## Quick Setup with an AI Coding Agent
+
+If you use an AI coding agent (Antigravity, Claude Code, Cursor, etc.), paste the prompt below and replace the photo folder path with yours:
+
+```text
+Clone https://github.com/zyxwv633/lumina-photo-curator.git and set up a local Lumina instance for my photo library.
+
+My photos are located at: <PATH_TO_MY_PHOTOS_OR_GOOGLE_TAKEOUT_FOLDER>
+
+Please do the following:
+1. Check prerequisites (Python 3.11+, Node.js 20+, and optional ffmpeg for video thumbnails).
+2. Create `backend/.venv`, install `backend/requirements.txt`, and install `frontend` npm packages.
+3. If my path contains multiple Google Takeout `.zip` files, extract and merge them into a single `Takeout/Google Photos` folder first without altering or deleting my original files.
+4. Start the backend (`127.0.0.1:8000`) and frontend (`127.0.0.1:5173`) and verify `/api/health` is healthy.
+5. Import my photos non-destructively via Lumina's import API (never modify, move, or delete my original photo files).
+6. Run the local AI pipelines in order and report progress/counts when finished:
+   - OpenCLIP semantic search & aesthetic scoring (`/api/ai/index`)
+   - Face detection & identity clustering (`/api/faces/scan`)
+   - Cohesive duplicate & burst detection (`/api/ai/duplicates/scan`)
+7. Confirm the app is live at http://127.0.0.1:5173 and summarize how many photos, videos, geotagged items, faces, and duplicate stacks were indexed.
+```
+
+## Manual Setup & Installation
 
 ```bash
 # 1. Clone the repository
