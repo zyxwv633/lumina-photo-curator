@@ -224,7 +224,7 @@ erDiagram
     photos {
         TEXT id PK
         TEXT source_id FK
-        TEXT file_path UNIQUE
+        TEXT file_path UK
         TEXT filename
         TEXT media_type "photo | video"
         TEXT taken_at
@@ -247,7 +247,7 @@ erDiagram
         INTEGER is_dup_best
     }
     photo_embeddings {
-        TEXT photo_id PK_FK
+        TEXT photo_id PK,FK
         TEXT model_name
         INTEGER dim "512"
         BLOB vector_f16 "1024 bytes"
@@ -283,14 +283,14 @@ erDiagram
     }
     collections {
         TEXT id PK
-        TEXT slug UNIQUE
+        TEXT slug UK
         TEXT title
         TEXT theme "editorial-dark | gallery-white | filmstrip"
         TEXT cover_photo_id
     }
     collection_items {
-        TEXT collection_id PK_FK
-        TEXT photo_id PK_FK
+        TEXT collection_id PK,FK
+        TEXT photo_id PK,FK
         INTEGER position
         TEXT custom_caption
     }
