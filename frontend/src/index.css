@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Custom sleek darkroom scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Leaflet Darkroom Photo Pins & Controls */
+.leaflet-container {
+  background: #0a0c10 !important;
+  font-family: inherit;
+}
+.leaflet-control-zoom a {
+  background: rgba(18, 21, 28, 0.92) !important;
+  color: #e4e4e7 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: rgba(36, 41, 54, 0.98) !important;
+  color: #fbbf24 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(11, 12, 15, 0.72) !important;
+  color: #71717a !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #a1a1aa !important;
+}
+.lumina-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+.lumina-pin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  background: #181b22;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+  cursor: pointer;
+}
+.lumina-pin:hover {
+  transform: scale(1.12);
+  border-color: #fbbf24;
+  z-index: 900 !important;
+}
+.lumina-pin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.lumina-pin-stack {
+  position: absolute;
+  inset: -4px 4px 4px -4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  z-index: -1;
+}
+.lumina-pin-badge {
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #09090b;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.lumina-pin-picked {
+  border-color: #34d399;
+}
+.lumina-pin-dot {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #10b981;
+  border: 2px solid #09090b;
+}
+
+/* Cinema Slideshow animations */
+@keyframes luminaFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes luminaKenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.065); }
+}
+@keyframes luminaSlideProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.lumina-slide-fade {
+  animation: luminaFadeIn 0.55s ease-out both;
+}
+.lumina-ken-burns {
+  animation-name: luminaFadeIn, luminaKenBurns;
+  animation-duration: 0.55s, var(--kb-dur, 6s);
+  animation-timing-function: ease-out, linear;
+  animation-fill-mode: both, forwards;
+}
+.lumina-slide-progress {
+  animation-name: luminaSlideProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+

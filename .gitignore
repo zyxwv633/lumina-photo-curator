@@ -1,0 +1,33 @@
+# Python
+backend/.venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+backend/*.egg-info/
+.pytest_cache/
+
+# Local runtime data, personal databases, caches, exports & OAuth credentials
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env
+.env.*
+*oauth_client*.json
+*credentials*.json
+
+# Personal screenshots (excluded so personal photos/faces are never pushed)
+docs/screenshots/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
