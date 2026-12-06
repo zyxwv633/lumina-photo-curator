@@ -321,7 +321,10 @@ During ingestion, every photo is analyzed at `320px` working resolution to produ
 - **Model & Acceleration:** `open_clip` `ViT-B-32` (`laion2b_s34b_b79k`), auto-selecting Apple Silicon **MPS**, CUDA, or CPU. Embeddings are L2-normalized 512-d vectors stored compactly as `float16` blobs (1 KB/photo → ~20 MB total RAM for 20,000 items).
 - **Zero-Shot Aesthetic Scoring:** Each photo's embedding is scored against curated positive prompt embeddings (*"an award-winning professional photograph..."*) minus negative prompt embeddings (*"a blurry out-of-focus accidental snapshot..."*) to yield `aesthetic_score` (`0–100`).
 - **Composite Curator Score:**
-  $$\text{curator\_score} = 0.50 \cdot \text{aesthetic} + 0.30 \cdot \text{sharpness} + 0.20 \cdot \text{exposure}$$
+
+```math
+\text{Curator Score} = 0.50 \cdot \text{Aesthetic} + 0.30 \cdot \text{Sharpness} + 0.20 \cdot \text{Exposure}
+```
 - **Hybrid Search with Literal Filename Bypass (`photos.py`):** Natural-language queries encode the query text via OpenCLIP and compute vectorized cosine similarity (`mat @ q_vec`) combined with a `+1.0` text-match boost. Queries matching filename patterns (e.g., `IMG_20240101_120000`, `DSC_0042`, `.jpg`) automatically bypass CLIP semantic expansion so exact filename searches return only matching files.
 
 ### 5.3 Face Detection, Smart Focal Point & Identity Clustering (`faces_ai.py`)
